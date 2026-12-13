@@ -5,7 +5,7 @@
       "customType": "regex",
       "fileMatch": ["^custom_components/.+/manifest\\.json$"],
       "matchStrings": [
-        "[\\[ ](\"(?<depName>[^\"]+)(?<currentValue>(==|>=|<=)[0-9\\.]+)\"[,\\s]?)[,\\]]"
+        "[\\[ ](\"(?<depName>[^\"]+)(?<currentValue>(==|<=)[0-9\\.]+)\"[,\\s]?)[,\\]]"
       ],
       "versioningTemplate": "pep440",
       "depNameTemplate": "{{depName}}",
@@ -13,6 +13,12 @@
     }
   ],
   "packageRules": [
+    {
+      "description": "Do not bump >= requirements; they must stay aligned with Home Assistant and the SDK",
+      "matchDatasources": ["pypi"],
+      "matchCurrentValue": "/^>=/",
+      "enabled": false
+    },
     {
       "matchDatasources": ["pypi"],
       "groupName": "integration requirements"
